@@ -62,15 +62,8 @@ class KeranjangController extends GetxController {
   Future<void> loadKeranjang(BuildContext context) async {
     isLoading.value = true;
     try {
-      final stores = await DatabaseHelper.instance.getUniqueStores(context);
-      final all = <KeranjangModel>[];
-      for (final s in stores) {
-        if (!context.mounted) return;
-        final rows = await DatabaseHelper.instance
-            .getKeranjangByIdToko(context, s['id_toko'] as int);
-        all.addAll(rows.map(KeranjangModel.fromDb));
-      }
-      items.assignAll(all);
+      final rows = await DatabaseHelper.instance.getAllKeranjang(context);
+      items.assignAll(rows.map(KeranjangModel.fromDb));
     } finally {
       isLoading.value = false;
       _recalculate();

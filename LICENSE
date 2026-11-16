@@ -1,0 +1,142 @@
+Non-Commercial & Portfolio Attribution License
+
+Copyright (c) 2024-2026 Agung Kurniawan
+Original Source: https://github.com/dersterngreifer/marketplace-kampsewa-app
+
+================================================================================
+1. DEFINITIONS
+================================================================================
+
+"Author" or "Licensor" refers to Agung Kurniawan (GitHub: https://github.com/dersterngreifer).
+
+"Software" refers to the source code, UI/UX layouts, assets, documentation,
+configurations, database schemas, and any related files contained in the
+marketplace-kampsewa-app (KampSewa) repository.
+
+"Original Source" refers to the official GitHub repository at:
+https://github.com/dersterngreifer/marketplace-kampsewa-app
+
+"You" or "Licensee" refers to any individual or entity exercising rights under
+this License.
+
+"Portfolio Use" refers to displaying, demonstrating, running, or referencing
+the Software (or a modified version thereof) strictly to showcase personal
+technical skills, coursework, learning progress, or career qualifications—such
+as on a personal portfolio website, CV/resume, GitHub/GitLab profile, design or
+engineering case study, or during job/internship interviews.
+
+"Commercial Use" refers to any use intended for or directed toward commercial
+advantage, monetary compensation, or business operations—whether directly or
+indirectly—including, but not limited to:
+  (a) Selling, licensing, sublicensing, renting, or distributing the Software
+      or any derivative work for a fee or subscription;
+  (b) Operating or offering the Software (or a derivative work) as a commercial
+      product, Software-as-a-Service (SaaS), paid application, or
+      revenue-generating marketplace;
+  (c) Monetizing the Software or deployments thereof through advertisements,
+      sponsorships, commissions, in-app purchases, or paid access;
+  (d) Using the Software, in whole or in part, for freelance, agency,
+      consulting, or paid client deliverables; or
+  (e) Using the Software internally within a for-profit company or commercial
+      organization in connection with its commercial products or operations.
+
+================================================================================
+2. PERMITTED USES (GRANT OF LICENSE)
+================================================================================
+
+Subject to full compliance with all terms and conditions of this License, the
+Author grants You a non-exclusive, worldwide, non-transferable, non-sublicensable,
+royalty-free license to:
+  (a) View, download, clone, fork, and execute the Software for personal
+      learning, educational study, and non-commercial research;
+  (b) Modify or adapt the Software strictly for personal study or Portfolio Use;
+  (c) Showcase, demonstrate, or host the Software (or Your non-commercial
+      modifications thereof) for Portfolio Use, strictly conditioned upon
+      compliance with Section 3 (Mandatory Attribution & Credit).
+
+================================================================================
+3. MANDATORY ATTRIBUTION & CREDIT
+================================================================================
+
+If You use, fork, host, showcase, reference, or share the Software (in whole or
+in part, modified or unmodified) for Portfolio Use or any other permitted
+non-commercial purpose, You MUST provide clear, prominent, and accurate credit
+to the Author by including ALL of the following:
+  (a) Explicit credit to the Author: "Agung Kurniawan";
+  (b) Identification of the original project ("KampSewa / marketplace-kampsewa-app");
+  (c) A visible, direct link (or full URL) to the Original Source on GitHub:
+      https://github.com/dersterngreifer/marketplace-kampsewa-app
+  (d) Retention of this LICENSE file and all original copyright notices in any
+      copy, fork, or repository containing the Software or portions thereof.
+
+Credit Placement & Integrity:
+  - The attribution and GitHub source URL must be easily visible to anyone
+    viewing Your portfolio, repository, live demo, or presentation (for example,
+    in the project's README, portfolio project page/description, live app
+    "About" / credits screen, or video/slide caption).
+  - If You modified the Software for Portfolio Use, You must clearly indicate
+    which parts are Your own modifications and must NOT claim or imply that the
+    entire original Software was created solely by You.
+
+Example Credit Format:
+  "Based on KampSewa by Agung Kurniawan — Source: https://github.com/dersterngreifer/marketplace-kampsewa-app"
+
+================================================================================
+4. RESTRICTIONS (PROHIBITED USES)
+================================================================================
+
+You may NOT, under any circumstances without prior written permission from the
+Author:
+  (a) Use the Software, in whole or in part, for any Commercial Use;
+  (b) Distribute, host, or showcase the Software (including for Portfolio Use)
+      without providing the mandatory attribution and GitHub source URL
+      required under Section 3;
+  (c) Remove, obscure, or alter any copyright notice, attribution notice, or
+      this LICENSE file;
+  (d) Re-license or sublicense the Software (in whole or in part) under any
+      other license—including permissive or copyleft open-source licenses such
+      as MIT, BSD, Apache, or GPL—or grant rights to third parties broader than
+      those granted herein;
+  (e) Publish or distribute the Software on public package registries or
+      commercial/public app stores (such as pub.dev, Google Play Store, or Apple
+      App Store) without explicit written authorization from the Author.
+
+================================================================================
+5. COMMERCIAL LICENSING
+================================================================================
+
+Any Commercial Use or any use outside the scope of this License requires a
+separate written commercial license agreement from the Author. Inquiries may be
+submitted via the Author's GitHub profile (https://github.com/dersterngreifer)
+or the Original Source repository.
+
+================================================================================
+6. TERMINATION
+================================================================================
+
+This License and all rights granted hereunder will terminate automatically and
+immediately if You breach any term of this License (including failure to provide
+the required GitHub source credit or engaging in unauthorized Commercial Use).
+Upon termination, You must immediately cease all use, public display, and
+distribution of the Software and delete all copies in Your possession or
+control.
+
+================================================================================
+7. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+================================================================================
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.
+
+IN NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
+OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.
+
+================================================================================
+8. RESERVATION OF RIGHTS
+================================================================================
+
+All rights not expressly granted under this License are reserved by Agung
+Kurniawan.

@@ -93,6 +93,7 @@ class _LayoutDetailProductState extends State<LayoutDetailProduct> {
         // Fetch product info
         await apiProduk.getDetailProduk(context, idProduk.toString());
         if (!mounted) return;
+        _hydrateFromDetail(apiProduk.detailProduk.value);
         // Fetch product variants (colors & sizes)
         await apiProduk.getProdukBottomSheet(
             context, null, null, idProduk.toString());
@@ -103,6 +104,30 @@ class _LayoutDetailProductState extends State<LayoutDetailProduct> {
         });
       }
     });
+  }
+
+  void _hydrateFromDetail(DetailProdukModel? detail) {
+    if (detail == null) return;
+    if (idToko == null || idToko == 0) {
+      idToko = detail.idUser;
+    }
+    if (namaProduk == null || namaProduk!.isEmpty) {
+      namaProduk = detail.namaProduk;
+    }
+    if (fotoProduk == null || fotoProduk!.isEmpty) {
+      fotoProduk = detail.fotoDepan.isNotEmpty
+          ? detail.fotoDepan
+          : (detail.images.isNotEmpty ? detail.images.first : '');
+    }
+    if (namaToko == null || namaToko!.isEmpty) {
+      namaToko = detail.namaToko;
+    }
+    if (fotoToko == null || fotoToko!.isEmpty) {
+      fotoToko = detail.fotoToko;
+    }
+    if (ratingToko == null || ratingToko == 0) {
+      ratingToko = detail.ratingToko;
+    }
   }
 
   String formatCurrency(String numberString) {
@@ -2550,15 +2575,32 @@ class _LayoutDetailProductState extends State<LayoutDetailProduct> {
               ElevatedButton.icon(
                 onPressed: () async {
                   if (selectedWarna != null && selectedUkuran != null) {
+                    final detail = apiProduk.detailProduk.value;
+                    final resolvedHarga = num.tryParse(harga ?? '')?.toInt() ??
+                        detail?.hargaSewa ??
+                        0;
+                    final resolvedFoto = (fotoProduk != null &&
+                            fotoProduk!.isNotEmpty)
+                        ? fotoProduk!
+                        : (detail?.fotoDepan.isNotEmpty == true
+                            ? detail!.fotoDepan
+                            : (detail != null && detail.images.isNotEmpty
+                                ? detail.images.first
+                                : ''));
                     Map<String, dynamic> newRow = {
-                      'id_toko': idToko,
-                      'id_produk': idProduk,
-                      'nama_toko': namaToko,
-                      'foto_produk': fotoProduk,
-                      'nama_produk': namaProduk,
-                      'variant_warna': selectedWarna,
-                      'variant_ukuran': selectedUkuran,
-                      'harga': harga,
+                      'id_toko': idToko ?? detail?.idUser ?? 0,
+                      'id_produk': idProduk ?? detail?.idProduk ?? 0,
+                      'nama_toko': (namaToko != null && namaToko!.isNotEmpty)
+                          ? namaToko!
+                          : (detail?.namaToko ?? 'Toko Tidak Dikenal'),
+                      'foto_produk': resolvedFoto,
+                      'nama_produk':
+                          (namaProduk != null && namaProduk!.isNotEmpty)
+                              ? namaProduk!
+                              : (detail?.namaProduk ?? ''),
+                      'variant_warna': selectedWarna ?? '',
+                      'variant_ukuran': selectedUkuran ?? '',
+                      'harga': resolvedHarga,
                       'qty': quantity,
                       'selected': 0
                     };

@@ -75,15 +75,31 @@ class DatabaseHelper {
       );
 
       if (existing.isNotEmpty) {
-        final existingQty = existing.first['qty'] as int;
-        final newQty = row['qty'] as int;
+        final first = existing.first;
+        final existingQty = (first['qty'] as num?)?.toInt() ?? 0;
+        final newQty = (row['qty'] as num?)?.toInt() ?? 1;
         final updatedQty = existingQty + newQty;
+
+        // Perbaiki kolom teks/id toko jika baris lama di SQLite sempat null/kosong.
+        final Map<String, dynamic> updates = {'qty': updatedQty};
+        for (final key in ['nama_toko', 'foto_produk', 'nama_produk']) {
+          final current = first[key]?.toString() ?? '';
+          final incoming = row[key]?.toString() ?? '';
+          if (current.isEmpty && incoming.isNotEmpty) {
+            updates[key] = incoming;
+          }
+        }
+        final currentToko = (first['id_toko'] as num?)?.toInt() ?? 0;
+        final incomingToko = (row['id_toko'] as num?)?.toInt() ?? 0;
+        if (currentToko == 0 && incomingToko != 0) {
+          updates['id_toko'] = incomingToko;
+        }
 
         await db.update(
           'keranjang',
-          {'qty': updatedQty},
+          updates,
           where: 'id = ?',
-          whereArgs: [existing.first['id']],
+          whereArgs: [first['id']],
         );
       } else {
         await db.insert('keranjang', row);
@@ -309,6 +325,15 @@ class DatabaseHelper {
 
   Future<List<Map<String, dynamic>>> getAllKeranjang(BuildContext context) async {
     final db = await instance.database;
-    return await db.query('keranjang', orderBy: 'nama_toko ASC, id DESC');
+    try {
+      return await db.query('keranjang', orderBy: 'nama_toko ASC, id DESC');
+    } catch (e) {
+      CustomSnackBar.show(
+        context,
+        sukses: false,
+        teks: "Gagal Mengambil Data Keranjang",
+      );
+      return [];
+    }
   }
 }

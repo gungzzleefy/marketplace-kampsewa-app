@@ -741,15 +741,24 @@ class _BottomSheetProdukState extends State<BottomSheetProduk> {
                         borderRadius: BorderRadius.circular(100),
                         onTap: canAdd
                             ? () async {
+                                final parsedHarga =
+                                    num.tryParse(harga ?? '')?.toInt() ??
+                                        int.tryParse(widget.harga?.replaceAll(
+                                                RegExp(r'[^0-9]'), '') ??
+                                            '') ??
+                                        0;
                                 Map<String, dynamic> newRow = {
-                                  'id_toko': widget.idToko,
-                                  'id_produk': widget.idProduk,
-                                  'nama_toko': widget.namaToko,
-                                  'foto_produk': widget.image,
-                                  'nama_produk': widget.namaProduk,
-                                  'variant_warna': selectedWarna,
-                                  'variant_ukuran': selectedUkuran,
-                                  'harga': harga,
+                                  'id_toko': widget.idToko ?? 0,
+                                  'id_produk': widget.idProduk ?? 0,
+                                  'nama_toko': (widget.namaToko != null &&
+                                          widget.namaToko!.isNotEmpty)
+                                      ? widget.namaToko!
+                                      : 'Toko Tidak Dikenal',
+                                  'foto_produk': widget.image ?? '',
+                                  'nama_produk': widget.namaProduk ?? '',
+                                  'variant_warna': selectedWarna ?? '',
+                                  'variant_ukuran': selectedUkuran ?? '',
+                                  'harga': parsedHarga,
                                   'qty': qty,
                                   'selected': 0
                                 };
